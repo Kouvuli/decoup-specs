@@ -29,6 +29,7 @@ const guides = [
   'docs/format-choice.md',
   'docs/authoring.md',
   'docs/trello.md',
+  'docs/SETUP_VALIDATION.md',
 ];
 const requiredSections = [
   'Problem',
@@ -38,7 +39,7 @@ const requiredSections = [
   'High-Level Design',
   'Low-Level Design',
   'Acceptance Criteria',
-  'Testing',
+  ['Verification', 'Testing'],
   'Dependencies',
   'Out of Scope',
   'Open Questions',
@@ -137,8 +138,10 @@ function parseDocument(source, relativePath, kind) {
     )
       fail('draft approval fields must be null');
     for (const section of requiredSections) {
-      if (!sectionContent(match[2], section))
-        fail(`missing section: ${section}`);
+      // a list = accepted names, first is current (e.g. Verification; legacy specs still say Testing)
+      const names = Array.isArray(section) ? section : [section];
+      if (!names.some((name) => sectionContent(match[2], name)))
+        fail(`missing section: ${names[0]}`);
     }
     if (metadata.status !== 'superseded') {
       const stories = userStoryIds(match[2]);

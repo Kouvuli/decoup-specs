@@ -4,21 +4,21 @@ title: "From a product decision to a Trello ticket"
 scope: shared
 status: reference
 summary: "From agreed scope to reviewed specifications and repo-owned Trello tickets."
-revision: 7
-updated: "2026-09-16"
+revision: 8
+updated: "2026-10-07"
 ---
 
 # Decide → Epic → Feature → approve → ticket
 
 ## Choose the repository skill
 
-| Repository | Write/update the canonical spec | Plan/publish implementation tickets |
+| Repository | Write/update the canonical spec | Plan implementation tickets (local drafts) |
 | --- | --- | --- |
 | decoup-be | `$decoup-be-to-spec` | `$decoup-be-to-ticket` |
 | decoup-web | `$decoup-fe-to-spec` | `$decoup-fe-to-ticket` |
 | decoup-mb | `$decoup-mb-to-spec` | `$decoup-mb-to-ticket` |
 
-These are project-owned adaptations of Matt Pocock's spec/ticket disciplines. They do not edit or automatically invoke his user-only orchestration skills. Web and mobile share SkillUI evidence extraction followed by Impeccable design work; mobile then uses Expo guidance for native implementation and validation. Repo folder renames do not change skill command names, spec scope directories or stable spec IDs. Existing reader bookmarks using the former repository names resolve to the renamed repositories.
+These are project-owned skills built on the AI Skill OS `requirements`, `acceptance-criteria` and `planning` skills (originally adapted from Matt Pocock's to-spec/to-tickets). Web and mobile share SkillUI evidence extraction followed by Impeccable design work; mobile then uses Expo guidance for native implementation and validation. Repo folder renames do not change skill command names, spec scope directories or stable spec IDs. Existing reader bookmarks using the former repository names resolve to the renamed repositories.
 
 ## Source of truth
 
@@ -40,7 +40,7 @@ To-ticket reads the canonical source and creates small verifiable slices within 
 
 ## Trello later
 
-No MCP or destination has been configured. To-ticket can save reviewed local drafts under the product repo's `.scratch/trello/`, clearly marked **not published**. These are drafts, not an automatic outgoing queue.
+Trello is disconnected and tickets stay local for now (`trello.enabled: false` in every product repo). To-ticket saves reviewed drafts under the product repo's `.scratch/trello/`, clearly marked **not published**. These are drafts, not an automatic outgoing queue.
 
 After the user connects Trello, verify the actual board/list and capabilities, review the proposed cards, and publish only the approved set. Record returned IDs/URLs after read-back verification. See [Trello setup](trello.md).
 

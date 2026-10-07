@@ -11,7 +11,7 @@ The header has two sections:
 
 Refresh both specs and skills with `npm run catalog` (also runs before dev/build/check). Keep sibling repo folder names alongside decoup-specs. This is a generated snapshot, not live synchronization. Source skill folders are never modified by the reader.
 
-Local ownership and invocation are different: `decoup-*-to-spec` and `decoup-*-to-ticket` are manual entry points; `mono-to-microservices` and `update-matt-pocock-skills` permit automatic selection during matching tasks. Both kinds remain directly invokable, and neither is a background job or grants external-action permission.
+Local ownership and invocation are different: `decoup-*-to-spec` and `decoup-*-to-ticket` are manual entry points; `mono-to-microservices` permits automatic selection during matching tasks; AI Skill OS skills are pinned per repo in `.ai/lock.yaml`. Both kinds remain directly invokable, and neither is a background job or grants external-action permission.
 
 Use Node 22.13+ (tested with Node 24) and npm:
 

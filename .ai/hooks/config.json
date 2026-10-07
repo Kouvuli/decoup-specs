@@ -1,0 +1,20 @@
+{
+  "hooks": [
+    "config-protection",
+    "dangerous-commands",
+    "dependency-lock",
+    "project-checks",
+    "secret-scan",
+    "sensitive-files"
+  ],
+  "commands": {
+    "lint": "npm run lint -- app lib scripts vite.config.ts next.config.ts",
+    "typecheck": "npm run check"
+  },
+  "checks": {
+    "on": [
+      "pre-delivery"
+    ],
+    "timeout": 900
+  }
+}

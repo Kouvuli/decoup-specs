@@ -1,0 +1,122 @@
+schema: ai-skill-os/knowledge-graph/v1
+generated_by: ai-skills knowledge discover
+updated_at: '2026-10-07T15:15:27+00:00'
+note: Index for retrieval only. Source files are the truth; follow the evidence.
+sources:
+  .github/workflows/ci.yml: dd45f919d01d85c617e366a678a1a0823128d81469fb88b153cd6d90cf45b9d8
+  .openai/hosting.json: d532abb65cf9ae20634b464d954cb4a08a0de9f3cd3cdf7f9c3ec8948826d947
+  app/globals.css: fbe2b1e9cdcfa2b50417c566409d79d83681cbed66009abef2fac80e60971915
+  app/layout.tsx: ad89e668937d8f3bf3558bfc78ac62c8bd853bbf0687e593d7f4e8034198db73
+  next.config.ts: d063bebef3a4878ae82f9f9547c2c9675b8b6945ab23702932dcb63a011a9fc9
+  package-lock.json: c4ad9a1baf06540fccfc4c33da108f1018b85d68b17b48091ada61eb9cab7331
+  package.json: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
+  scripts/catalog.mjs: d551c84a8c4a325bd63f5c5c91eb7caa07a8b5cd56d86fb30d3f75de532fb446
+  scripts/skills-catalog.mjs: 589b7072f7d36f2b60b1d41835c6df815d2f7d6f7a2c18e8908814ed129ac0f8
+  vite.config.ts: 3c028e727dde6c92022197ba7241a424ccd1e3d335f1f46cc9bbf91a8a3a968c
+nodes:
+- id: module:.openai/hosting.json
+  kind: module
+  evidence:
+  - .openai/hosting.json:1
+- id: module:app/globals.css
+  kind: module
+  evidence:
+  - app/globals.css:1
+- id: module:app/layout.tsx
+  kind: module
+  evidence:
+  - app/layout.tsx:1
+- id: module:scripts/catalog.mjs
+  kind: module
+  evidence:
+  - scripts/catalog.mjs:1
+- id: module:scripts/skills-catalog.mjs
+  kind: module
+  evidence:
+  - scripts/skills-catalog.mjs:1
+- id: module:vite.config.ts
+  kind: module
+  evidence:
+  - vite.config.ts:1
+- id: project
+  kind: project
+  evidence: []
+- id: tech:ci:github-actions
+  kind: technology
+  evidence:
+  - .github/workflows/ci.yml
+- id: tech:framework:react
+  kind: technology
+  evidence:
+  - package.json
+- id: tech:language:javascript
+  kind: technology
+  evidence:
+  - package.json
+- id: tech:language:typescript
+  kind: technology
+  evidence:
+  - next.config.ts
+- id: tech:pm:npm
+  kind: technology
+  evidence:
+  - package-lock.json
+- id: tech:styling:tailwind
+  kind: technology
+  evidence:
+  - package.json
+edges:
+- from: module:app/layout.tsx
+  rel: imports
+  to: module:app/globals.css
+  status: CONFIRMED
+  evidence:
+  - app/layout.tsx:2
+- from: module:scripts/catalog.mjs
+  rel: imports
+  to: module:scripts/skills-catalog.mjs
+  status: CONFIRMED
+  evidence:
+  - scripts/catalog.mjs:12
+- from: module:vite.config.ts
+  rel: imports
+  to: module:.openai/hosting.json
+  status: CONFIRMED
+  evidence:
+  - vite.config.ts:5
+- from: project
+  rel: uses
+  to: tech:ci:github-actions
+  status: CONFIRMED
+  evidence:
+  - .github/workflows/ci.yml
+- from: project
+  rel: uses
+  to: tech:framework:react
+  status: CONFIRMED
+  evidence:
+  - package.json
+- from: project
+  rel: uses
+  to: tech:language:javascript
+  status: CONFIRMED
+  evidence:
+  - package.json
+- from: project
+  rel: uses
+  to: tech:language:typescript
+  status: CONFIRMED
+  evidence:
+  - next.config.ts
+- from: project
+  rel: uses
+  to: tech:pm:npm
+  status: CONFIRMED
+  evidence:
+  - package-lock.json
+- from: project
+  rel: uses
+  to: tech:styling:tailwind
+  status: CONFIRMED
+  evidence:
+  - package.json

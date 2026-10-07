@@ -21,6 +21,9 @@ Describe the observed user problem and evidence.
 ## Scope
 State what this owner delivers and which related scopes are involved.
 
+## Assumptions
+Optional: facts taken as true without confirmation. Each one is either confirmed later or moved to Open Questions.
+
 ## User Stories
 
 ### US-01 — Replace with a user-visible outcome
@@ -39,10 +42,13 @@ Describe agreed public interfaces, sequencing, validation, failure handling and 
 Optional: omit this section when the feature has no data-model impact. When needed, record agreed entities, relationships, lifecycle and data ownership; this is design documentation, not a request to implement a schema.
 
 ## Acceptance Criteria
-- AC-01 (US-01): Replace with a verifiable outcome.
+- AC-01 (US-01): Given <context>, when <action>, then <observable outcome>.
 
-## Testing
-Record agreed public seams and expected evidence.
+## Non-functional
+Optional: measurable limits that apply (latency, availability, accessibility, security, privacy, offline). Omit when none are agreed.
+
+## Verification
+Record the agreed public test seams and the evidence that proves each criterion (test, check or manual step); anything that cannot be run yet is named, not assumed.
 
 ## Dependencies
 Link prerequisite specs/contracts and separate cross-repo ownership.

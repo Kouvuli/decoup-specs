@@ -4,8 +4,8 @@ title: "Authoring and revising specifications"
 scope: shared
 status: reference
 summary: "Stable identifiers, scoped ownership and explicit revision approval."
-revision: 2
-updated: "2026-09-08"
+revision: 3
+updated: "2026-10-07"
 ---
 
 # Stable identity, explicit approval
@@ -39,7 +39,7 @@ Epic → Feature spec → User Story → Acceptance Criterion → repo-owned tic
 - **Epic:** a broad business outcome spanning multiple Features. Store it under `epics/` from `templates/epic.md`; do not add implementation detail or duplicate Feature requirements.
 - **Feature:** one bounded, independently approvable specification under `specs/<scope>/`.
 - **User Story:** a user-visible outcome inside one Feature, headed `### US-01 — ...`. IDs are stable within that Feature.
-- **Acceptance Criterion:** a verifiable requirement formatted `AC-01 (US-01): ...`; every criterion maps to one Story.
+- **Acceptance Criterion:** a verifiable requirement formatted `AC-01 (US-01): Given <context>, when <action>, then <observable outcome>.`; every criterion maps to one Story. Given/When/Then is the format for new and revised criteria (the AI Skill OS `acceptance-criteria` skill); older criteria keep their wording until their spec is next revised.
 - **Ticket:** a small implementation slice owned by one repository. One Story may require multiple BE/web/mobile tickets; do not force one Story to equal one ticket.
 
 Epic IDs use `DU-EP-<slug>`. Epic metadata contains `features`, a unique list of current Feature IDs. Feature `epic` metadata and the Epic list must agree. Superseded Feature specs remain historical sources but are removed from the Epic's current `features` list.
@@ -56,7 +56,27 @@ The reader offers separate design views of those sections, not separate competin
 
 Keep Stories and Criteria in the Feature source. Trello stores execution summaries and references these IDs; it is not the canonical Story store.
 
-Product-repo to-spec skills already read this authoring guide and template, so future specs use this structure without editing Matt's skills. No schema or business implementation is authorized by a design document.
+Product-repo to-spec skills read this guide and the template, so new specs and revisions use this structure. No schema or business implementation is authorized by a design document.
+
+## Alignment with the AI Skill OS (2026-10-07)
+
+The template follows the outputs of the AI Skill OS `requirements`, `acceptance-criteria` and `verification` skills
+that the product repos now install:
+
+| Template section | Skill output it carries |
+| --- | --- |
+| Problem, Scope | requirements: goal and scope |
+| Assumptions (optional) | requirements: assumptions, each confirmed later or moved to Open Questions |
+| User Stories, Acceptance Criteria | acceptance-criteria: Given/When/Then, one testable outcome per criterion |
+| Non-functional (optional) | requirements: measurable non-functional limits |
+| Verification (formerly Testing) | verification: the evidence that proves each criterion; what cannot run yet is named |
+| Open Questions | requirements: open questions, never answered on the user's behalf |
+
+Existing specs are migrated **when they are next revised**, not in bulk: any edit bumps the revision and resets
+approval, so a structure-only migration would send approved specs back to draft without changing a requirement.
+`npm run catalog` accepts `## Verification` or the legacy `## Testing` heading. The product repos also read these
+specs directly: each lists its slice in `.ai/manifest.yaml` `requirements.paths`, so `ai-skills knowledge search`
+finds specs by ID and text and reports them by status.
 
 ## Updates and history
 

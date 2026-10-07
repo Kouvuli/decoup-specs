@@ -1,4 +1,6 @@
 #!/bin/sh
 set -eu
 git diff --cached --check
+root="$(git rev-parse --show-toplevel)"
+[ ! -f "$root/.ai/hooks/run.py" ] || python3 "$root/.ai/hooks/run.py" pre-commit --format git
 npm run check
