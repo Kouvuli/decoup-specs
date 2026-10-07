@@ -593,3 +593,75 @@ main > [data-slot='tabs-content'] {
     padding: 18px;
   }
 }
+.situations {
+  display: grid;
+  gap: 8px;
+}
+.situation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #dce2ee;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: white;
+}
+.situation dt {
+  font-weight: 500;
+}
+.situation dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+.situation-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.situation-skills a,
+.skill-next a {
+  color: #2444ae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.situation-then {
+  color: #59667c;
+  font-size: 14px;
+}
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.stage h3 {
+  font-weight: 600;
+}
+.stage p {
+  color: #59667c;
+  font-size: 14px;
+  margin: 4px 0 8px;
+}
+.flow-note {
+  color: #59667c;
+  font-size: 14px;
+  margin: -4px 0 12px;
+}
+.skill-search {
+  width: 100%;
+  border: 1px solid #d8e1f2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  background: white;
+}
+.skill-next {
+  margin-top: 8px;
+}
+@media (max-width: 640px) {
+  .situation {
+    grid-template-columns: 1fr;
+  }
+}

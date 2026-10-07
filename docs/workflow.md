@@ -4,7 +4,7 @@ title: "From a product decision to a Trello ticket"
 scope: shared
 status: reference
 summary: "From agreed scope to reviewed specifications and repo-owned Trello tickets."
-revision: 8
+revision: 9
 updated: "2026-10-07"
 ---
 
@@ -24,11 +24,11 @@ These are project-owned skills built on the AI Skill OS `requirements`, `accepta
 
 For visual work, follow [Shared brand, native mobile UI](shared-brand-native-ui.md) and the [Impeccable command examples](impeccable-command-flows.md). Optional SkillUI evidence feeds Impeccable in either client; mobile then applies the approved intent through Expo guidance and real native/device evidence. The guides keep DOM/CSS evidence separate from React Native implementation and do not turn planning into implementation authority.
 
-Specs live here in `specs/<scope>/<stable-id>.md`, not as full copies in product repos, Confluence, or Trello. Shared behavior/contracts belong to a shared spec linked by the relevant BE/FE/MB specs. Scope-specific details remain in the owner spec.
+Specs live in their owner code repo as `.ai/knowledge/requirements/<stable-id>.md`, not in this repo, Confluence, or Trello; other repos hold pinned copies (`kind: reference`) that `ai-skills knowledge check` flags when the owner moves. Shared behavior/contracts belong to a shared spec linked by the relevant BE/FE/MB specs. Scope-specific details remain in the owner spec.
 
-Epics live in `epics/` and contain only the outcome, scope, success measures, and links to current Feature specs. Every Feature identifies its parent Epic and contains stable User Story and Acceptance Criterion IDs. A Story describes user value; a Trello ticket describes one repository's implementation work, so one Story may map to multiple tickets.
+Epics live in decoup-be's `.ai/knowledge/requirements/` (`kind: epic`) and contain only the outcome, scope, success measures, and links to current Feature specs. Every Feature identifies its parent Epic and contains stable User Story and Acceptance Criterion IDs. A Story describes user value; a Trello ticket describes one repository's implementation work, so one Story may map to multiple tickets.
 
-The code repo's `docs/agents/planning.json` locates this sibling checkout and its Trello configuration. If the checkout is missing, stop and ask for its location; never silently create a competing local spec.
+Each code repo's `docs/agents/planning.json` records where its items live and the (disconnected) Trello configuration. Never create a competing local spec outside `.ai/knowledge/requirements/`.
 
 ## Review before work
 
@@ -40,7 +40,7 @@ To-ticket reads the canonical source and creates small verifiable slices within 
 
 ## Trello later
 
-Trello is disconnected and tickets stay local for now (`trello.enabled: false` in every product repo). To-ticket saves reviewed drafts under the product repo's `.scratch/trello/`, clearly marked **not published**. These are drafts, not an automatic outgoing queue.
+Trello is disconnected and tickets stay local for now (`trello.enabled: false` in every product repo). To-ticket writes ticket items to the product repo's `.ai/knowledge/work/`, clearly not published anywhere. These are drafts, not an automatic outgoing queue.
 
 After the user connects Trello, verify the actual board/list and capabilities, review the proposed cards, and publish only the approved set. Record returned IDs/URLs after read-back verification. See [Trello setup](trello.md).
 

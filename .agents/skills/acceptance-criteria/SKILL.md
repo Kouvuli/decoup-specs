@@ -28,10 +28,14 @@ Turn "it should work" into examples nobody can misread, that become tests and th
 ```markdown
 ## Story
 ## Acceptance criteria
-AC1 Given ... When ... Then ...
+- AC-01 (US-01): Given ..., when ..., then ...
 ## Out of scope
 ## Open questions / assumptions
 ```
+
+In a feature item (`.ai/knowledge/requirements/<ID>.md`, see the `requirements` skill's
+`references/spec-item.md`) criteria keep stable IDs; never renumber an approved one. Tests that prove a criterion name
+it (`<feature ID>/AC-01`) so the knowledge graph links criterion to test.
 
 ## Failure modes
 - Vague criteria ("works correctly", "user-friendly", "fast").

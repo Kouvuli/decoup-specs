@@ -43,7 +43,12 @@ Make sure the team builds the right thing. Output is a short requirements brief 
 ## Open questions (blocking first)
 ## Conflicts with current system (with evidence)
 ```
-Save it where the project keeps requirements (e.g. `.ai/knowledge/domain/` or the ticket), status `INFERRED` until the requester confirms.
+Save a feature as `.ai/knowledge/requirements/<ID>.md` in the item format of
+[references/spec-item.md](references/spec-item.md): stable ID, stories `### US-01 — ...`, criteria
+`- AC-01 (US-01): Given ... when ... then ...`, `lifecycle: draft` until the requester approves this exact revision
+(then `approved_revision` + `approval_evidence`). Any later change bumps `revision` and returns it to draft. Run
+`ai-skills knowledge check` (validates the item) and `ai-skills knowledge discover` (graph). Smaller asks that are
+not a feature go into the ticket or `.ai/knowledge/domain/` as `INFERRED` until confirmed.
 
 ## Failure modes
 - Copying the requested solution as the requirement: ask "what problem does this solve?".

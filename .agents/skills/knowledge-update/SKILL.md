@@ -31,6 +31,10 @@ Project knowledge is only useful while it is true. Update it from evidence so th
 5. **Record decisions** that the change embodies as ADRs (`decisions/`) when they constrain future work.
 6. **Stamp and re-check**: `ai-skills knowledge check --stamp`, then report what was added, changed, marked stale or left unknown.
 
+Requirements and tickets are knowledge too: a finished ticket moves to `state: done`; a change that alters agreed
+behaviour goes back through the `requirements` skill (new revision, draft) instead of being edited silently.
+Run `ai-skills knowledge discover` so the graph links new code and tests to their criteria.
+
 ## Output
 A short list: items added / updated / marked STALE or CONFLICTING (with paths), and remaining check warnings.
 

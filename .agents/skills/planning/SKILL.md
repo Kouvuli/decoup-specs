@@ -38,6 +38,9 @@ Produce the smallest plan that gets from the current code to the acceptance crit
 ## Out of scope
 ```
 
+For work bigger than one session, cut tickets from an approved feature into `.ai/knowledge/work/`
+([references/tickets.md](references/tickets.md)).
+
 ## Failure modes
 - Plans that reference files or functions that do not exist: every file in the plan must have been seen.
 - Big-bang steps that cannot be verified independently.

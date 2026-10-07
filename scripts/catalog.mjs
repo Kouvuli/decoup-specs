@@ -22,6 +22,10 @@ const surfaces = {
   mobile: ['mobile'],
   shared: ['shared'],
 };
+// Specs and epics are no longer stored here: each lives in its owner repo's AI Skill OS knowledge
+// (../decoup-*/.ai/knowledge/requirements/<ID>.md; pinned copies in other repos are skipped) and tickets in
+// .ai/knowledge/work/. This site only renders them. Edit through the repo's to-spec / to-ticket skill.
+const knowledgeRepos = ['decoup-be', 'decoup-web', 'decoup-mb'];
 const guides = [
   'docs/shared-brand-native-ui.md',
   'docs/impeccable-command-flows.md',
@@ -55,6 +59,15 @@ const epicRequiredSections = [
   'Revision History',
 ];
 
+async function optionalMarkdown(directory) {
+  try {
+    return await markdownFiles(directory);
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
+
 async function markdownFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const found = [];
@@ -79,6 +92,8 @@ function parseDocument(source, relativePath, kind) {
   const metadata = parse(match[1]);
   if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata))
     fail('metadata must be a mapping');
+  // AI Skill OS items keep the delivery state in `lifecycle` (`status` there is the knowledge status)
+  if (kind !== 'guide' && metadata.lifecycle) metadata.status = metadata.lifecycle;
   for (const field of [
     'id',
     'title',
@@ -113,8 +128,8 @@ function parseDocument(source, relativePath, kind) {
       ).test(metadata.id)
     )
       fail('ID must match scope and use a lowercase slug');
-    if (relativePath !== `specs/${metadata.scope}/${metadata.id}.md`)
-      fail('filename and directory must match ID and scope');
+    if (path.basename(relativePath) !== `${metadata.id}.md`)
+      fail('filename must match ID');
     if (!surfaces[metadata.scope].includes(metadata.surface))
       fail('surface does not match scope');
     if (!['draft', 'approved', 'superseded'].includes(metadata.status))
@@ -167,7 +182,7 @@ function parseDocument(source, relativePath, kind) {
   } else if (kind === 'epic') {
     if (!/^DU-EP-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(metadata.id))
       fail('Epic ID must use DU-EP and a lowercase slug');
-    if (relativePath !== `epics/${metadata.id}.md`)
+    if (path.basename(relativePath) !== `${metadata.id}.md`)
       fail('Epic filename must match its ID');
     if (metadata.scope !== 'shared') fail('Epic scope must be shared');
     if (!['draft', 'approved', 'superseded'].includes(metadata.status))
@@ -203,6 +218,7 @@ function parseDocument(source, relativePath, kind) {
     fail('invalid guide metadata');
   return {
     id: metadata.id,
+    owner: metadata.owner || null,
     title: metadata.title,
     scope: metadata.scope,
     status: metadata.status,
@@ -256,26 +272,48 @@ export function sectionContent(content, heading) {
 }
 
 export async function buildCatalog(root = projectRoot) {
-  const sources = [
-    ...guides.map((relativePath) => ({ relativePath, kind: 'guide' })),
-    ...(await markdownFiles(path.join(root, 'epics'))).map((filename) => ({
-      relativePath: path.relative(root, filename).split(path.sep).join('/'),
-      kind: 'epic',
-    })),
-    ...(await markdownFiles(path.join(root, 'specs'))).map((filename) => ({
-      relativePath: path.relative(root, filename).split(path.sep).join('/'),
-      kind: 'spec',
-    })),
-  ];
   const documents = [];
-  for (const { relativePath, kind } of sources)
+  for (const relativePath of guides)
     documents.push(
       parseDocument(
         await readFile(path.join(root, relativePath), 'utf8'),
         relativePath,
-        kind,
+        'guide',
       ),
     );
+  const tickets = [];
+  for (const repo of knowledgeRepos) {
+    const base = path.resolve(root, '..', repo, '.ai', 'knowledge');
+    for (const filename of await optionalMarkdown(path.join(base, 'requirements'))) {
+      const source = await readFile(filename, 'utf8');
+      const kind = source.match(/^kind:\s*(\w+)/m)?.[1];
+      if (kind !== 'feature' && kind !== 'epic') continue; // pinned copies of another repo's item
+      documents.push(
+        parseDocument(
+          source,
+          `repos/${repo}/.ai/knowledge/requirements/${path.basename(filename)}`,
+          kind === 'epic' ? 'epic' : 'spec',
+        ),
+      );
+    }
+    for (const filename of await optionalMarkdown(path.join(base, 'work'))) {
+      const source = await readFile(filename, 'utf8');
+      const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+      if (!match) throw new Error(`${repo}: ${path.basename(filename)}: YAML front matter is required`);
+      const metadata = parse(match[1]) || {};
+      tickets.push({
+        id: metadata.id,
+        repo,
+        title: metadata.title || metadata.id,
+        state: metadata.state,
+        feature: metadata.feature || null,
+        featureRevision: metadata.feature_revision ?? null,
+        criteria: metadata.criteria || [],
+        externalKey: metadata.external_key || null,
+        blockedBy: metadata.blocked_by || [],
+      });
+    }
+  }
   if (
     new Set(documents.map((document) => document.id)).size !== documents.length
   )
@@ -356,7 +394,7 @@ export async function buildCatalog(root = projectRoot) {
   }));
   await writeFile(
     destination + '.tmp',
-    JSON.stringify({ documents, repositories: inventory }, null, 2) + '\n',
+    JSON.stringify({ documents, tickets, repositories: inventory }, null, 2) + '\n',
   );
   await rename(destination + '.tmp', destination);
   return documents;

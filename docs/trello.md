@@ -4,8 +4,8 @@ title: "Trello publishing without duplicate cards"
 scope: shared
 status: reference
 summary: "Configure Trello later, then publish reviewed cards without duplicate retries."
-revision: 2
-updated: "2026-09-08"
+revision: 3
+updated: "2026-10-07"
 ---
 
 # Trello is the execution board
@@ -43,7 +43,7 @@ Local source paths alone are not usable links for collaborators. Until a shareab
 
 ## Idempotent reconciliation
 
-Keep each ticket's draft and sync record in `.scratch/trello/<local-ticket-id>/` in its owning code repo. Local ticket IDs remain stable across retries and spec revisions; changing the title or receiving a `DE-` key is not a new identity.
+Keep each ticket as `.ai/knowledge/work/<local-ticket-id>.md` in its owning code repo; card ids go under its `tracker:` and the card key in `external_key`. Local ticket IDs remain stable across retries and spec revisions; changing the title or receiving a `DE-` key is not a new identity.
 
 Before creating a card, check the saved card ID and search the selected board for the exact ticket marker. If one match exists, verify and reconcile it; if multiple exist, stop for resolution. If create times out after sending, mark the operation uncertain and read/search before retrying. No blind second create.
 

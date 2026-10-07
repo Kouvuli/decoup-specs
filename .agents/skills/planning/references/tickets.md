@@ -38,5 +38,8 @@ Blocked by: 01, 02   (or: None - can start immediately)
 Avoid file paths and code in tickets (they go stale); inline a snippet only when it encodes a decision more
 precisely than prose (a state machine, a schema, a type shape).
 
-Where tickets live is the project's choice (its tracker, or one file per ticket in the repository); record the
-choice in `.ai/knowledge/`.
+Tickets live as `.ai/knowledge/work/<feature ID>-T01.md` items (format in the `requirements` skill's
+`references/spec-item.md`): `feature`, `feature_revision`, `stories`, `criteria`, `blocked_by`, `state`. Every
+approved criterion is covered by at least one ticket; `ai-skills knowledge check` validates the IDs and
+`ai-skills next` shows what is ready, stale or uncovered. A tracker (Jira, Trello, GitHub) is a mirror: keep its key
+in `external_key` and its ids under `tracker:`.

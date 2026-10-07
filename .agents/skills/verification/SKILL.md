@@ -31,6 +31,10 @@ Checks run: <commands + results>
 Not verified / known gaps: ...
 ```
 
+When the work belongs to a feature in `.ai/knowledge/requirements/`, the Criterion column uses its IDs
+(`AC-01`), the tests that prove a criterion name it (`<feature ID>/AC-01`), and the ticket in `.ai/knowledge/work/`
+moves to `state: done` only with this table filled.
+
 ## Failure modes
 - Claiming success from code reading alone.
 - Running only the new test and not the surrounding suite.

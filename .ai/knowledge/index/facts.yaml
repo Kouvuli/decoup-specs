@@ -1,42 +1,17 @@
 schema: ai-skill-os/knowledge-facts/v1
-updated_at: '2026-10-07T15:15:27+00:00'
+updated_at: '2026-10-07T16:51:56+00:00'
 facts:
 - id: ci:github-actions
   status: CONFIRMED
   evidence: .github/workflows/ci.yml
   sha256: dd45f919d01d85c617e366a678a1a0823128d81469fb88b153cd6d90cf45b9d8
   source: detector
-- id: framework:expo
-  status: INFERRED
-  source: requirements
-  evidence: specs/mobile/DU-MB-marketplace-launch.md
-  line: 9
-  detail: 'mentioned: approval_evidence: "User said ''ok now run expo-native-ui'' after being asked to
-    approve both exact mobile revision 5 Feat'
-  sha256: 925076aefd4c934e1bb02c648d8a3490b750bd9c4fda8ad15856ea5717fcb5ad
 - id: framework:react
   status: CONFIRMED
   evidence: package.json
   detail: dependency 'react'
   sha256: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
   source: detector
-  planned_in: specs/mobile/DU-MB-marketplace-launch.md:134
-- id: framework:react-native
-  status: INFERRED
-  source: requirements
-  evidence: specs/mobile/DU-MB-marketplace-launch.md
-  line: 134
-  detail: 'mentioned: - React Native implementation, package installation, EAS/store setup, offline mutation
-    queues, offline payments/messages'
-  sha256: 925076aefd4c934e1bb02c648d8a3490b750bd9c4fda8ad15856ea5717fcb5ad
-- id: language:java
-  status: INFERRED
-  source: requirements
-  evidence: specs/backend/DU-BE-marketplace-order-lifecycle.md
-  line: 107
-  detail: 'mentioned: - Java implementation, database schema, endpoints, provider selection, auctions,
-    multi-Seller launch checkout, service l'
-  sha256: 1ef933f0bf1872282e42c09845ecf21380a97e92218eae56524b2a0e2faf82d6
 - id: language:javascript
   status: CONFIRMED
   evidence: package.json
@@ -44,10 +19,9 @@ facts:
   source: detector
 - id: language:typescript
   status: CONFIRMED
-  evidence: next.config.ts
-  sha256: d063bebef3a4878ae82f9f9547c2c9675b8b6945ab23702932dcb63a011a9fc9
+  evidence: next-env.d.ts
+  sha256: a291a6b60536fec0a3b9d4ffd6d51179b463e9bc20281d7499d756813b4c07d5
   source: detector
-  planned_in: specs/mobile/DU-MB-marketplace-launch.md:120
 - id: pm:npm
   status: CONFIRMED
   evidence: package-lock.json
@@ -59,64 +33,3 @@ facts:
   detail: dependency 'tailwindcss'
   sha256: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
   source: detector
-requirements:
-- path: specs/backend/DU-BE-marketplace-order-lifecycle.md
-  sha256: 1ef933f0bf1872282e42c09845ecf21380a97e92218eae56524b2a0e2faf82d6
-  readable: true
-  id: DU-BE-marketplace-order-lifecycle
-  status: approved
-- path: specs/backend/DU-BE-service-booking-lifecycle.md
-  sha256: 39c2daed708f402cfff4923b27bb6042b5a1189492a4f0a7d461d5d0d3902add
-  readable: true
-  id: DU-BE-service-booking-lifecycle
-  status: approved
-- path: specs/frontend/DU-FE-marketplace-launch.md
-  sha256: f575cde884738f4e6cfb85db67a78464bcda25ace3ff93d34c982304fec32473
-  readable: true
-  id: DU-FE-marketplace-launch
-  status: approved
-- path: specs/frontend/DU-FE-marketplace-service-launch.md
-  sha256: a6af294223b994140c39beaebd7433a1a9bd84e965d0f66a3bb193385d5e449a
-  readable: true
-  id: DU-FE-marketplace-service-launch
-  status: superseded
-- path: specs/frontend/DU-FE-service-booking-launch.md
-  sha256: e7cb271ee40d7b187ae3c91239405539a9dd3cc745201ee715adc00f4335fdeb
-  readable: true
-  id: DU-FE-service-booking-launch
-  status: approved
-- path: specs/mobile/DU-MB-marketplace-launch.md
-  sha256: 925076aefd4c934e1bb02c648d8a3490b750bd9c4fda8ad15856ea5717fcb5ad
-  readable: true
-  id: DU-MB-marketplace-launch
-  status: approved
-- path: specs/mobile/DU-MB-service-booking-launch.md
-  sha256: da905b39b820bbe9f017ae3353e3b2a6028ab98fdbfa1d01cff00d4bdd3ebf1a
-  readable: true
-  id: DU-MB-service-booking-launch
-  status: approved
-- path: specs/shared/DU-SH-account-capabilities.md
-  sha256: 0429f596708eef7218223e7ca808c36f1f551cef202d06fca75b2c8ebafd3ba2
-  readable: true
-  id: DU-SH-account-capabilities
-  status: approved
-- path: specs/shared/DU-SH-brand-visual-language.md
-  sha256: cc03d6572e6e85c4c57c7a4447ca13127df599994c831e20b0f8b155351c2f58
-  readable: true
-  id: DU-SH-brand-visual-language
-  status: approved
-- path: specs/shared/DU-SH-marketplace-transaction-contract.md
-  sha256: 5424b46e106507eb9f197c10acc9296941f67d447df9a42d8c3136e12ce55dbd
-  readable: true
-  id: DU-SH-marketplace-transaction-contract
-  status: approved
-- path: specs/shared/DU-SH-service-booking-contract.md
-  sha256: 9c47137cbc2dffdb6898e80fcf761d3d44eaa7ee76d42a95276a68944876d74c
-  readable: true
-  id: DU-SH-service-booking-contract
-  status: draft
-- path: epics/DU-EP-hcmc-marketplace-services-launch.md
-  sha256: 28b21fad3499c55d535018746d4481d0beee1540acafdda97309fe69fd0bc11f
-  readable: true
-  id: DU-EP-hcmc-marketplace-services-launch
-  status: approved

@@ -108,6 +108,14 @@ export async function readSkills(root) {
         source,
       });
     }
+    // stages, situations, flows and "usually next", resolved by the AI Skill OS for this repo's installed skills
+    try {
+      repository.skillMap = parse(
+        await readFile(path.join(directory, '.ai/knowledge/index/skill-map.yaml'), 'utf8'),
+      );
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
     repositories.push(repository);
   }
   return repositories;

@@ -1,19 +1,24 @@
 schema: ai-skill-os/knowledge-graph/v1
 generated_by: ai-skills knowledge discover
-updated_at: '2026-10-07T15:15:27+00:00'
+updated_at: '2026-10-07T16:51:56+00:00'
 note: Index for retrieval only. Source files are the truth; follow the evidence.
 sources:
   .github/workflows/ci.yml: dd45f919d01d85c617e366a678a1a0823128d81469fb88b153cd6d90cf45b9d8
+  .next/types/routes.d.ts: dcbe5fe927cb4c86ffb9a8f335a196c8754d6c2bcb9797c7a961b05b7dfcb84f
   .openai/hosting.json: d532abb65cf9ae20634b464d954cb4a08a0de9f3cd3cdf7f9c3ec8948826d947
-  app/globals.css: fbe2b1e9cdcfa2b50417c566409d79d83681cbed66009abef2fac80e60971915
+  app/globals.css: 5548bd612b8a0d64d7499bb9ff51a06b98ab3f22d48dd7d440011d93b3bbd72d
   app/layout.tsx: ad89e668937d8f3bf3558bfc78ac62c8bd853bbf0687e593d7f4e8034198db73
-  next.config.ts: d063bebef3a4878ae82f9f9547c2c9675b8b6945ab23702932dcb63a011a9fc9
+  next-env.d.ts: a291a6b60536fec0a3b9d4ffd6d51179b463e9bc20281d7499d756813b4c07d5
   package-lock.json: c4ad9a1baf06540fccfc4c33da108f1018b85d68b17b48091ada61eb9cab7331
   package.json: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
-  scripts/catalog.mjs: d551c84a8c4a325bd63f5c5c91eb7caa07a8b5cd56d86fb30d3f75de532fb446
-  scripts/skills-catalog.mjs: 589b7072f7d36f2b60b1d41835c6df815d2f7d6f7a2c18e8908814ed129ac0f8
+  scripts/catalog.mjs: 5e12c7f53534bc3fa171cfef24652cbb8ebcf5a311dc38a49f7be95a6ee19926
+  scripts/skills-catalog.mjs: 3fc73cc8a5a38bfbd3db6fe2178e012e7f81e5e36b72baed86b8aa4dd749e850
   vite.config.ts: 3c028e727dde6c92022197ba7241a424ccd1e3d335f1f46cc9bbf91a8a3a968c
 nodes:
+- id: module:.next/types/routes.d.ts
+  kind: module
+  evidence:
+  - .next/types/routes.d.ts:1
 - id: module:.openai/hosting.json
   kind: module
   evidence:
@@ -26,6 +31,10 @@ nodes:
   kind: module
   evidence:
   - app/layout.tsx:1
+- id: module:next-env.d.ts
+  kind: module
+  evidence:
+  - next-env.d.ts:1
 - id: module:scripts/catalog.mjs
   kind: module
   evidence:
@@ -56,7 +65,7 @@ nodes:
 - id: tech:language:typescript
   kind: technology
   evidence:
-  - next.config.ts
+  - next-env.d.ts
 - id: tech:pm:npm
   kind: technology
   evidence:
@@ -72,6 +81,12 @@ edges:
   status: CONFIRMED
   evidence:
   - app/layout.tsx:2
+- from: module:next-env.d.ts
+  rel: imports
+  to: module:.next/types/routes.d.ts
+  status: CONFIRMED
+  evidence:
+  - next-env.d.ts:2
 - from: module:scripts/catalog.mjs
   rel: imports
   to: module:scripts/skills-catalog.mjs
@@ -107,7 +122,7 @@ edges:
   to: tech:language:typescript
   status: CONFIRMED
   evidence:
-  - next.config.ts
+  - next-env.d.ts
 - from: project
   rel: uses
   to: tech:pm:npm
