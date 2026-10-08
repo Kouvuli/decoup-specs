@@ -5,6 +5,7 @@ stages:
   title: 1 · Orient
   summary: Find what already exists before deciding anything.
   skills:
+  - next-step
   - knowledge-first
   - search-first
 - id: shape
@@ -60,6 +61,10 @@ stages:
   - retrospective
   - skill-creator
 situations:
+- need: I don't know what to do next / which skill now
+  skills:
+  - next-step
+  after: the skill it recommends
 - need: I have a rough idea and don't know the best approach
   skills:
   - brainstorm
@@ -141,6 +146,8 @@ flows:
   - - verification
   - - retrospective (if it was rework)
 next:
+  next-step:
+  - knowledge-first
   knowledge-first:
   - brainstorm
   - debugging

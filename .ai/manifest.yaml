@@ -65,6 +65,8 @@ skills:
   reason: core skill (always on)
 - name: web-design-guidelines
   reason: detected framework:react (package.json), styling:tailwind (package.json)
+- name: next-step
+  reason: added by user
 excluded: []
 hooks:
 - config-protection
