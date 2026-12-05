@@ -67,6 +67,16 @@ skills:
   reason: detected framework:react (package.json), styling:tailwind (package.json)
 - name: next-step
   reason: added by user
+- name: floorplan
+  reason: added by user
+- name: docx
+  reason: added by user
+- name: pdf
+  reason: added by user
+- name: pptx
+  reason: added by user
+- name: xlsx
+  reason: added by user
 excluded: []
 hooks:
 - config-protection

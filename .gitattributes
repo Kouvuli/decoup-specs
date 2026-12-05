@@ -1,2 +1,7 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+.agents/skills/docx/** -whitespace
+.agents/skills/floorplan/** -whitespace
+.agents/skills/pdf/** -whitespace
+.agents/skills/pptx/** -whitespace
+.agents/skills/xlsx/** -whitespace
