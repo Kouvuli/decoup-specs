@@ -1,3 +1,12 @@
+---
+id: GUIDE-SETUP-VALIDATION
+title: "Local setup verification"
+scope: shared
+status: reference
+summary: "What was checked when the repos and skills were set up, and what could not be checked."
+revision: 1
+updated: "2026-10-07"
+---
 # Local setup verification
 
 ## Impeccable + SkillUI flow — 2026-09-16
@@ -64,3 +73,11 @@ The reader is read-only and uses the Sites-generated Vinext beta framework. It d
 Use Node 24 and npm from this checkout. Run `npm ci`, then `npm run dev` and open its printed local URL. The validation preview session is stopped at task teardown; no persistent service is installed. After Markdown edits, run `npm run catalog`; this is explicit regeneration, not a file-watching daemon. AI can always consume canonical Markdown without the reader running.
 
 The catalog validates current metadata, not historical approval authenticity or monotonic revisions across Git history. The skills enforce exact-revision approval and concurrent-edit reconciliation during authoring. Git history becomes durable only after the user requests commits.
+
+## AI Skill OS adoption — 2026-10-07
+
+The skill counts above are historical. backend, web and mobile now install their skills with the AI Skill OS
+(`ai-skills init --portable`): versions and hashes are pinned in each repo's `.ai/lock.yaml`, and project skills
+(`decoup-*-to-spec`, `decoup-*-to-ticket`, `mono-to-microservices`, SkillUI adapters, plus the vendored `handoff`,
+Impeccable and Hallmark) stay beside them in `.agents/skills/`. The reader's Skills view labels OS skills from the
+lock file. Trello stays disconnected; tickets are local drafts.

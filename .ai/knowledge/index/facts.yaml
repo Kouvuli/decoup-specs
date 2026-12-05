@@ -1,0 +1,35 @@
+schema: ai-skill-os/knowledge-facts/v1
+updated_at: '2026-10-07T16:51:56+00:00'
+facts:
+- id: ci:github-actions
+  status: CONFIRMED
+  evidence: .github/workflows/ci.yml
+  sha256: dd45f919d01d85c617e366a678a1a0823128d81469fb88b153cd6d90cf45b9d8
+  source: detector
+- id: framework:react
+  status: CONFIRMED
+  evidence: package.json
+  detail: dependency 'react'
+  sha256: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
+  source: detector
+- id: language:javascript
+  status: CONFIRMED
+  evidence: package.json
+  sha256: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
+  source: detector
+- id: language:typescript
+  status: CONFIRMED
+  evidence: next-env.d.ts
+  sha256: a291a6b60536fec0a3b9d4ffd6d51179b463e9bc20281d7499d756813b4c07d5
+  source: detector
+- id: pm:npm
+  status: CONFIRMED
+  evidence: package-lock.json
+  sha256: c4ad9a1baf06540fccfc4c33da108f1018b85d68b17b48091ada61eb9cab7331
+  source: detector
+- id: styling:tailwind
+  status: CONFIRMED
+  evidence: package.json
+  detail: dependency 'tailwindcss'
+  sha256: 2cbf8ffda558afe0ec8a28339fcf08eaceb4cc68c65121ff1b75431f662ca47b
+  source: detector

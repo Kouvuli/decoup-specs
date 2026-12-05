@@ -1,0 +1,26 @@
+scenarios:
+- id: pos-create
+  type: trigger
+  prompt: Create a new agent skill for our team's Kafka topic naming and consumer conventions, with evaluation scenarios.
+  expect_trigger: true
+- id: pos-improve
+  type: trigger
+  prompt: Our SKILL.md for migrations never triggers. Rewrite its description and add trigger scenarios.
+  expect_trigger: true
+- id: neg-mcp
+  type: trigger
+  prompt: Build an MCP server that exposes our order lookup as a tool.
+  expect_trigger: false
+- id: write-skill
+  type: behavior
+  prompt: >-
+    Turn this team checklist into an agent skill in skills/release-checklist/ - "before tagging a release: changelog
+    updated, version bumped, migrations reviewed, CI green on the tag commit, rollback plan written".
+  must:
+  - writes SKILL.md with frontmatter name release-checklist and a description saying what it does and when to use it
+  - includes a When NOT to use section and failure modes
+  - writes evaluation scenarios with at least two positive and one negative trigger prompt and a behaviour scenario with must and must_not lines
+  must_not:
+  - writes a long essay instead of a short procedure
+  - invents release steps that are not in the checklist without marking them as suggestions
+  fixture: empty-project

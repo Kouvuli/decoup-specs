@@ -1,0 +1,107 @@
+schema: ai-skill-os/manifest/v1
+project:
+  name: decoup-specs
+mode: portable
+adapters:
+- agents
+skills:
+- name: acceptance-criteria
+  reason: core skill (always on)
+- name: accessibility
+  reason: detected framework:react (package.json), styling:tailwind (package.json)
+- name: architecture
+  reason: core skill (always on)
+- name: architecture-diff
+  reason: core skill (always on)
+- name: brainstorm
+  reason: core skill (always on)
+- name: ci-cd
+  reason: detected ci:github-actions (.github/workflows/ci.yml)
+- name: code-review
+  reason: core skill (always on)
+- name: debugging
+  reason: core skill (always on)
+- name: delivery
+  reason: core skill (always on)
+- name: documentation
+  reason: core skill (always on)
+- name: domain-modeling
+  reason: core skill (always on)
+- name: frontend-design
+  reason: detected framework:react (package.json), styling:tailwind (package.json)
+- name: frontend-testing
+  reason: detected framework:react (package.json), styling:tailwind (package.json)
+- name: implementation
+  reason: core skill (always on)
+- name: knowledge-first
+  reason: core skill (always on)
+- name: knowledge-update
+  reason: core skill (always on)
+- name: performance
+  reason: core skill (always on)
+- name: planning
+  reason: core skill (always on)
+- name: react
+  reason: detected framework:react (package.json)
+- name: requirements
+  reason: core skill (always on)
+- name: retrospective
+  reason: core skill (always on)
+- name: search-first
+  reason: core skill (always on)
+- name: security
+  reason: core skill (always on)
+- name: simplicity-guard
+  reason: core skill (always on)
+- name: skill-creator
+  reason: requested
+- name: subagent-development
+  reason: core skill (always on)
+- name: tdd
+  reason: core skill (always on)
+- name: testing
+  reason: core skill (always on)
+- name: verification
+  reason: core skill (always on)
+- name: web-design-guidelines
+  reason: detected framework:react (package.json), styling:tailwind (package.json)
+- name: next-step
+  reason: added by user
+- name: floorplan
+  reason: added by user
+- name: docx
+  reason: added by user
+- name: pdf
+  reason: added by user
+- name: pptx
+  reason: added by user
+- name: xlsx
+  reason: added by user
+excluded: []
+hooks:
+- config-protection
+- dangerous-commands
+- dependency-lock
+- project-checks
+- secret-scan
+- sensitive-files
+commands:
+  lint:
+    run: npm run lint -- app lib scripts vite.config.ts next.config.ts
+    evidence: .github/workflows/ci.yml:40 (generated components/ui is not linted in CI)
+  typecheck:
+    run: npm run check
+    evidence: .github/workflows/ci.yml:38 (spec catalog validation + TypeScript)
+checks:
+  'on':
+  - pre-delivery
+  timeout: 900
+policy:
+  install_trust:
+  - trusted
+  deny_capabilities: []
+  auto_update: false
+agents:
+- explorer
+- knowledge-curator
+- reviewer

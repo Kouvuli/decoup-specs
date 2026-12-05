@@ -23,8 +23,14 @@ import {
 import catalog from '@/lib/catalog.generated.json';
 
 const { documents } = catalog;
-// Keep the reader type stable when sibling checkouts contain no skills.
-const repositories: {
+// The generated catalog is typed by hand: its shape depends on what sibling checkouts contain.
+type SkillMap = {
+  stages: { id: string; title: string; summary: string; skills: string[] }[];
+  situations: { need: string; skills: string[]; after?: string }[];
+  flows: { title: string; steps: string[][]; note?: string }[];
+  next: Record<string, string[]>;
+};
+type RepositoryEntry = {
   name: string;
   short: string;
   available: boolean;
@@ -36,7 +42,25 @@ const repositories: {
     path: string;
     editPath: string;
   }[];
-}[] = catalog.repositories;
+  skillMap?: SkillMap;
+};
+type Ticket = {
+  id: string;
+  repo: string;
+  title: string;
+  state: string;
+  feature: string | null;
+  featureRevision: number | null;
+  criteria: string[];
+  externalKey: string | null;
+  blockedBy: string[];
+};
+const generated = catalog as unknown as {
+  repositories: RepositoryEntry[];
+  tickets?: Ticket[];
+};
+const repositories = generated.repositories;
+const tickets = generated.tickets ?? [];
 const specifications = documents.filter((document) => document.kind === 'spec');
 const currentSpecifications = specifications.filter(
   (document) => document.status !== 'superseded',
@@ -51,6 +75,9 @@ const groups = [
   { key: 'mobile', label: 'Mobile' },
 ];
 type Document = (typeof documents)[number];
+// Owner repo -> its to-spec skill prefix. String() keeps the lookup typed when CI builds the catalog
+// without sibling checkouts and `owner` is inferred as null.
+const SKILL_PREFIX: Record<string, string> = { 'decoup-be': 'be', 'decoup-web': 'fe', 'decoup-mb': 'mb' };
 type Repository = (typeof repositories)[number];
 
 function Markdown({
@@ -115,6 +142,7 @@ function DocumentReader({ document }: { document: Document }) {
             <span className="badge">{document.status}</span>
             <span>Revision {document.revision}</span>
             <span>{document.updated}</span>
+            {document.owner && <span>Owned by {document.owner}</span>}
           </div>
         </div>
         <a
@@ -163,12 +191,52 @@ function DocumentReader({ document }: { document: Document }) {
           ))}
         </Tabs>
       )}
+      {document.kind === 'spec' && <FeatureTickets document={document} />}
       <footer className="document-footer">
         <FileText size={16} />
         <code>{document.path}</code>
-        <span>One source · one revision · edit Markdown</span>
+        <span>
+          Read-only view · edit with{' '}
+          {document.owner
+            ? `$decoup-${SKILL_PREFIX[String(document.owner)] ?? '?'}-to-spec in ${String(document.owner)}`
+            : 'the owning repo’s to-spec skill'}
+        </span>
       </footer>
     </>
+  );
+}
+
+function FeatureTickets({ document }: { document: Document }) {
+  const mine = tickets.filter((ticket) => ticket.feature === document.id);
+  return (
+    <section className="document">
+      <h2>Tickets</h2>
+      {mine.length ? (
+        <ul>
+          {mine.map((ticket) => (
+            <li key={ticket.repo + ticket.id}>
+              <strong>{ticket.externalKey ?? ticket.id}</strong> {ticket.title} ·{' '}
+              <span className="badge">{ticket.state}</span>{' '}
+              {ticket.criteria.join(', ')}
+              {ticket.featureRevision !== null &&
+                ticket.featureRevision < document.revision && (
+                  <em>
+                    {' '}
+                    · cut from revision {ticket.featureRevision}; re-check
+                    against revision {document.revision}
+                  </em>
+                )}
+              <span className="skill-path"> · {ticket.repo}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          No tickets yet. Once this revision is approved, the owning repo’s
+          to-ticket skill writes them to <code>.ai/knowledge/work/</code>.
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -188,19 +256,9 @@ function Flow({
         {steps.map((stage, index) => (
           <li key={index}>
             <div className="flow-node">
-              {stage.map((name) => {
-                const skill = repository.skills.find(
-                  (entry) =>
-                    entry.name === name || name.startsWith(entry.name + ' '),
-                );
-                return skill ? (
-                  <a key={name} href={'#' + repository.name + '-' + skill.name}>
-                    {name}
-                  </a>
-                ) : (
-                  <span key={name}>{name}</span>
-                );
-              })}
+              {stage.map((name) => (
+                <SkillLink key={name} name={name} repository={repository} />
+              ))}
             </div>
             {index < steps.length - 1 && (
               <span className="flow-arrow" aria-hidden="true">
@@ -214,6 +272,23 @@ function Flow({
   );
 }
 
+function SkillLink({
+  name,
+  repository,
+}: {
+  name: string;
+  repository: Repository;
+}) {
+  const skill = repository.skills.find(
+    (entry) => entry.name === name || name.startsWith(entry.name + ' '),
+  );
+  return skill ? (
+    <a href={'#' + repository.name + '-' + skill.name}>{name}</a>
+  ) : (
+    <span>{name}</span>
+  );
+}
+
 function Skills({
   repository,
   onOpenGuide,
@@ -221,8 +296,32 @@ function Skills({
   repository: Repository;
   onOpenGuide: () => void;
 }) {
+  const [query, setQuery] = useState('');
+  // resolved per repo by the AI Skill OS: only installed skills, project overlay included
+  const skillMap: SkillMap = repository.skillMap ?? {
+    stages: [],
+    situations: [],
+    flows: [],
+    next: {},
+  };
   const has = (name: string) =>
     repository.skills.some((skill) => skill.name === name);
+  const stageOf = (name: string) =>
+    skillMap.stages.find((stage) => stage.skills.includes(name));
+  const nextOf = (name: string) => (skillMap.next[name] ?? []).filter(has);
+  const situations = skillMap.situations;
+  const flows = skillMap.flows;
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = repository.skills.filter((skill) => {
+    const text = (
+      skill.name +
+      ' ' +
+      skill.description +
+      ' ' +
+      (stageOf(skill.name)?.title ?? '')
+    ).toLowerCase();
+    return terms.every((term) => text.includes(term));
+  });
   return (
     <>
       <div className="document-heading">
@@ -236,10 +335,15 @@ function Skills({
         </div>
       </div>
       <section className="invocation-note">
-        <strong>Local does not mean manual.</strong> Manual skills require your
-        explicit invocation. Automatic / direct skills can be selected for
-        matching work, or invoked by you. Neither mode runs in the background or
-        grants permission to publish, commit or change requirements.
+        <strong>Two kinds of skills.</strong> <em>AI Skill OS</em> skills are
+        pinned in <code>.ai/lock.yaml</code> and change only through{' '}
+        <code>ai-skills update</code>; <em>project</em> skills are edited in
+        this repo. Manual skills need your explicit <code>$name</code>; the
+        others are picked for matching work. None runs in the background or
+        grants permission to commit, publish or change requirements. Not sure
+        which one? In the repo, run{' '}
+        <code>{'ai-skills which "what you want to do"'}</code>, or{' '}
+        <code>ai-skills next</code> for what the project state suggests.
       </section>
       {!repository.available ? (
         <section className="document">
@@ -261,6 +365,50 @@ function Skills({
       ) : (
         <>
           <section className="flow-panel">
+            <h2>What do I need right now?</h2>
+            <p>Find your situation; the skill to start with is on the right.</p>
+            <dl className="situations">
+              {situations.map((situation) => (
+                <div key={situation.need} className="situation">
+                  <dt>{situation.need}</dt>
+                  <dd>
+                    <span className="situation-skills">
+                      {situation.skills.map((name) => (
+                        <SkillLink
+                          key={name}
+                          name={name}
+                          repository={repository}
+                        />
+                      ))}
+                    </span>
+                    <span className="situation-then">then {situation.after}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section className="flow-panel">
+            <h2>Stages</h2>
+            <p>Every installed skill, by where it fits in the work.</p>
+            <div className="stages">
+              {skillMap.stages.map((stage) => (
+                  <div key={stage.id} className="stage">
+                    <h3>{stage.title}</h3>
+                    <p>{stage.summary}</p>
+                    <div className="flow-node">
+                      {stage.skills.map((name) => (
+                        <SkillLink
+                          key={name}
+                          name={name}
+                          repository={repository}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </section>
+          <section className="flow-panel">
             <h2>Skill flows</h2>
             <p>
               Suggested handoffs, not automatic chains. Click a skill to find
@@ -278,185 +426,99 @@ function Skills({
                 </button>
               </p>
             )}
-            {repository.short === 'mb' &&
-              has('decoup-mb-skillui') &&
-              has('impeccable') &&
-              has('expo-overview') &&
-              has('expo-native-ui') &&
-              has('expo-design-system') && (
-                <>
-                  <Flow
-                    title="Mobile UI planning · shared brand, native interpretation"
-                    repository={repository}
-                    steps={[
-                      ['decoup-mb-skillui'],
-                      ['impeccable shape'],
-                      ['Approved shared brand revision or open decisions'],
-                      ['expo-overview'],
-                      ['expo-native-ui', 'expo-design-system'],
-                      ['decoup-mb-to-spec'],
-                      ['Review & approve revision'],
-                      ['decoup-mb-to-ticket'],
-                    ]}
-                  />
-                  <Flow
-                    title="Mobile UI delivery · explicit implementation request required"
-                    repository={repository}
-                    steps={[
-                      ['Approved ticket', 'implement', 'tdd'],
-                      ['impeccable'],
-                      ['expo-overview'],
-                      ['expo-native-ui', 'expo-design-system'],
-                      ['code-review'],
-                      ['Native device / accessibility evidence'],
-                    ]}
-                  />
-                  <p>
-                    SkillUI evidence feeds Impeccable; it is not native code or
-                    an approved brand decision. Reuse approved intent, not web
-                    components or CSS.
-                    expo-ui and expo-router are not installed: review missing
-                    skill and runtime dependencies before work needing them.
-                    Screenshots from a browser and Metro exports do not prove
-                    native behavior. These flows do not implement screens or run
-                    manual planning skills automatically.
-                  </p>
-                </>
-              )}
-            {has('wayfinder') && (
-              <Flow
-                title="Discover and clarify · manual entry points"
-                repository={repository}
-                steps={[
-                  ['setup-matt-pocock-skills'],
-                  ['ask-matt'],
-                  ['wayfinder', 'grill-with-docs'],
-                  ['Agreed scope'],
-                ]}
-              />
-            )}
-            <Flow
-              title="Deliver · exact-revision approval before tickets"
-              repository={repository}
-              steps={[
-                ['Agreed scope'],
-                ['decoup-' + repository.short + '-to-spec'],
-                ['Review & approve revision'],
-                ['decoup-' + repository.short + '-to-ticket'],
-                ['Review drafts → approve Trello publication'],
-              ]}
+            {flows.map((flow) => (
+              <div key={flow.title}>
+                <Flow
+                  title={flow.title}
+                  repository={repository}
+                  steps={flow.steps}
+                />
+                {flow.note && <p className="flow-note">{flow.note}</p>}
+              </div>
+            ))}
+          </section>
+          <section className="flow-panel">
+            <h2>All skills</h2>
+            <input
+              className="skill-search"
+              type="search"
+              placeholder="Filter by name, description or stage (e.g. bug, spec, design)"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              aria-label="Filter skills"
             />
-            {has('implement') && (
-              <Flow
-                title="Implement · only after an explicit implementation request"
-                repository={repository}
-                steps={[
-                  ['implement'],
-                  ['tdd', 'codebase-design'],
-                  ['code-review'],
-                  ['Acceptance evidence'],
-                ]}
-              />
-            )}
-            {repository.short === 'fe' &&
-              has('decoup-fe-skillui') &&
-              has('impeccable') && (
-                <>
-                  <Flow
-                    title="FE design discovery · optional reference study before specification"
-                    repository={repository}
-                    steps={[
-                      ['decoup-fe-skillui'],
-                      ['impeccable shape'],
-                      ['decoup-fe-to-spec'],
-                      ['Review & approve revision'],
-                      ['decoup-fe-to-ticket'],
-                    ]}
-                  />
-                  <Flow
-                    title="FE visual delivery · Impeccable design direction"
-                    repository={repository}
-                    steps={[
-                      ['Explicit implementation request', 'implement', 'tdd'],
-                      ['impeccable'],
-                      ['impeccable audit', 'impeccable critique'],
-                      ['Approved refinements', 'impeccable polish'],
-                      ['code-review'],
-                    ]}
-                  />
-                  <p>
-                    SkillUI is optional evidence gathering; Impeccable owns the
-                    design workflow. SkillUI CLI execution and Impeccable engine,
-                    hooks and live tools are not activated by this installation.
-                    Command variants link to their owning skill below; arrows do
-                    not authorize implementation or run manual planning skills.
-                  </p>
-                </>
-              )}
-            {has('research') && (
-              <Flow
-                title="Supporting disciplines · selected as needed, not a sequence"
-                repository={repository}
-                steps={[
-                  ['research', 'grilling', 'domain-modeling', 'prototype'],
-                ]}
-              />
-            )}
-            {has('mono-to-microservices') && (
-              <Flow
-                title="Project maintenance · matching-task invocation, not background jobs"
-                repository={repository}
-                steps={[
-                  ['mono-to-microservices', 'update-matt-pocock-skills'],
-                  ['Review impact / upstream audit'],
-                  ['Apply only authorized changes'],
-                ]}
-              />
-            )}
+            <p>
+              {shown.length} of {repository.skills.length} skills
+            </p>
           </section>
           <div className="skills-list">
-            {repository.skills.map((skill) => (
-              <article
-                className="skill-card"
-                key={skill.name}
-                id={repository.name + '-' + skill.name}
-              >
-                <div className="skill-card-heading">
-                  <h2>{skill.name}</h2>
-                  <span className="badge">{skill.invocation}</span>
-                </div>
-                <p>{skill.description}</p>
-                <div className="metadata">
-                  <span
-                    className={
-                      'badge ' +
-                      (skill.origin === 'Project-owned' ? 'owned' : '')
-                    }
-                  >
-                    {skill.origin}
-                  </span>
-                  <code>${skill.name}</code>
-                </div>
-                <p className="skill-path">
-                  <strong>Read / edit:</strong> <code>{skill.editPath}</code>
-                </p>
-                <a
-                  className="source-link"
-                  href={'/sources/' + skill.path}
-                  target="_blank"
-                  rel="noreferrer"
+            {shown.map((skill) => {
+              const stage = stageOf(skill.name);
+              const next = nextOf(skill.name);
+              const managed = skill.origin.startsWith('AI Skill OS');
+              return (
+                <article
+                  className="skill-card"
+                  key={skill.name}
+                  id={repository.name + '-' + skill.name}
                 >
-                  Read SKILL.md <ArrowUpRight size={16} />
-                </a>
-                {skill.origin !== 'Project-owned' &&
-                  skill.origin !== 'Unregistered' && (
-                    <p className="source-note">
-                      Keep this original untouched; customize an independently
-                      named project-owned copy.
+                  <div className="skill-card-heading">
+                    <h2>{skill.name}</h2>
+                    <span className="badge">{skill.invocation}</span>
+                  </div>
+                  <p>{skill.description}</p>
+                  {next.length > 0 && (
+                    <p className="skill-next">
+                      <strong>Usually next:</strong>{' '}
+                      {next.map((name, index) => (
+                        <span key={name}>
+                          {index > 0 && ', '}
+                          <SkillLink name={name} repository={repository} />
+                        </span>
+                      ))}
                     </p>
                   )}
-              </article>
-            ))}
+                  <div className="metadata">
+                    {stage && <span className="badge">{stage.title}</span>}
+                    <span
+                      className={
+                        'badge ' +
+                        (skill.origin === 'Project-owned' ? 'owned' : '')
+                      }
+                    >
+                      {skill.origin}
+                    </span>
+                    <code>${skill.name}</code>
+                  </div>
+                  <p className="skill-path">
+                    <strong>Read / edit:</strong> <code>{skill.editPath}</code>
+                  </p>
+                  <a
+                    className="source-link"
+                    href={'/sources/' + skill.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Read SKILL.md <ArrowUpRight size={16} />
+                  </a>
+                  {managed ? (
+                    <p className="source-note">
+                      Managed by the AI Skill OS: change it there and run{' '}
+                      <code>ai-skills update</code>, or{' '}
+                      <code>ai-skills fork</code> it into a project skill.
+                    </p>
+                  ) : (
+                    skill.origin !== 'Project-owned' &&
+                    skill.origin !== 'Unregistered' && (
+                      <p className="source-note">
+                        Vendored third-party original: keep it untouched;
+                        customize an independently named project-owned copy.
+                      </p>
+                    )
+                  )}
+                </article>
+              );
+            })}
           </div>
         </>
       )}

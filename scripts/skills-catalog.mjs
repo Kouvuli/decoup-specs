@@ -21,6 +21,18 @@ export async function readSkills(root) {
       continue;
     }
     const origins = new Map();
+    // AI Skill OS skills: pinned in .ai/lock.yaml (name -> version, provenance, source)
+    try {
+      const lock = parse(await readFile(path.join(directory, '.ai/lock.yaml'), 'utf8'));
+      for (const [skill, entry] of Object.entries(lock?.skills ?? {}))
+        origins.set(
+          skill,
+          `AI Skill OS ${entry.version}` +
+            (entry.source?.type === 'external' ? ` (imported from ${entry.source.url})` : ''),
+        );
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
     for (const [filename, origin] of [
       ['local-skills.json', 'Project-owned'],
       ['skills-source.json', 'Matt Pocock'],
@@ -95,6 +107,14 @@ export async function readSkills(root) {
         editPath: `${name}/${relativePath}`,
         source,
       });
+    }
+    // stages, situations, flows and "usually next", resolved by the AI Skill OS for this repo's installed skills
+    try {
+      repository.skillMap = parse(
+        await readFile(path.join(directory, '.ai/knowledge/index/skill-map.yaml'), 'utf8'),
+      );
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
     }
     repositories.push(repository);
   }
