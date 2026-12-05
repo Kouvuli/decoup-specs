@@ -75,6 +75,9 @@ const groups = [
   { key: 'mobile', label: 'Mobile' },
 ];
 type Document = (typeof documents)[number];
+// Owner repo -> its to-spec skill prefix. String() keeps the lookup typed when CI builds the catalog
+// without sibling checkouts and `owner` is inferred as null.
+const SKILL_PREFIX: Record<string, string> = { 'decoup-be': 'be', 'decoup-web': 'fe', 'decoup-mb': 'mb' };
 type Repository = (typeof repositories)[number];
 
 function Markdown({
@@ -195,7 +198,7 @@ function DocumentReader({ document }: { document: Document }) {
         <span>
           Read-only view · edit with{' '}
           {document.owner
-            ? `$decoup-${{ 'decoup-be': 'be', 'decoup-web': 'fe', 'decoup-mb': 'mb' }[document.owner] ?? '?'}-to-spec in ${document.owner}`
+            ? `$decoup-${SKILL_PREFIX[String(document.owner)] ?? '?'}-to-spec in ${String(document.owner)}`
             : 'the owning repo’s to-spec skill'}
         </span>
       </footer>
