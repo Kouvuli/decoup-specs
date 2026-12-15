@@ -25,8 +25,12 @@ skills:
   reason: core skill (always on)
 - name: documentation
   reason: core skill (always on)
+- name: docx
+  reason: added by user
 - name: domain-modeling
   reason: core skill (always on)
+- name: floorplan
+  reason: added by user
 - name: frontend-design
   reason: detected framework:react (package.json), styling:tailwind (package.json)
 - name: frontend-testing
@@ -37,10 +41,16 @@ skills:
   reason: core skill (always on)
 - name: knowledge-update
   reason: core skill (always on)
+- name: next-step
+  reason: added by user
+- name: pdf
+  reason: added by user
 - name: performance
   reason: core skill (always on)
 - name: planning
   reason: core skill (always on)
+- name: pptx
+  reason: added by user
 - name: react
   reason: detected framework:react (package.json)
 - name: requirements
@@ -65,16 +75,6 @@ skills:
   reason: core skill (always on)
 - name: web-design-guidelines
   reason: detected framework:react (package.json), styling:tailwind (package.json)
-- name: next-step
-  reason: added by user
-- name: floorplan
-  reason: added by user
-- name: docx
-  reason: added by user
-- name: pdf
-  reason: added by user
-- name: pptx
-  reason: added by user
 - name: xlsx
   reason: added by user
 excluded: []

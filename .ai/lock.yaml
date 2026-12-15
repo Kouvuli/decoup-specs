@@ -1,7 +1,7 @@
 schema: ai-skill-os/lock/v1
-generated_at: '2026-12-06T09:51:20+00:00'
+generated_at: '2026-12-15T13:19:11+00:00'
 skill_os:
-  commit: e66393d0dbcad9fb03dea87bffb777ac8f60730f
+  commit: e86bbfe265fe79824def9d526afbaa9fe8a13935
 skills:
   acceptance-criteria:
     version: 1.1.0
@@ -67,17 +67,17 @@ skills:
     trust: trusted
     requested_by: manifest
   testing:
-    version: 1.0.1
-    content_hash: sha256:e85b668d15851b6bbfa702e2cc5f286a0f0a08370d00fea93722665efb719085
+    version: 1.1.0
+    content_hash: sha256:0d65b038652fd029e18b4d9cbe7745c797584fae9b03c5836ab596ceb62e1ffc
     source:
       type: builtin
-    provenance: original
+    provenance: inspired
     license: MIT
     trust: trusted
     requested_by: manifest
   code-review:
-    version: 1.3.0
-    content_hash: sha256:8089ab6b950891de955410aea805cb13907dc18a246738010b53f6ec4080f8fa
+    version: 1.6.0
+    content_hash: sha256:2c954147ec2b512fa72de9db1d7320093d126acee4078418d634d0143b07df33
     source:
       type: builtin
     provenance: merged
@@ -85,8 +85,8 @@ skills:
     trust: trusted
     requested_by: manifest
   debugging:
-    version: 1.3.0
-    content_hash: sha256:16ba8aaa84198016c1704d1c9a39059c5204cd853cd63a8a42a193254f4c35b3
+    version: 1.4.0
+    content_hash: sha256:c1337261874d30146ec90db984deba79ed4a756430790284fb94d52ff891d8c8
     source:
       type: builtin
     provenance: merged
@@ -94,8 +94,8 @@ skills:
     trust: trusted
     requested_by: manifest
   verification:
-    version: 1.2.0
-    content_hash: sha256:255891160fbd2c81878cc8813233ef8a9d0d4e5f3518c0a1ae44ff6b025aff3e
+    version: 1.3.0
+    content_hash: sha256:69b9696096bdc9122ff808d7ab50149f92736fdad4fc491929218fa5e65bbf1d
     source:
       type: builtin
     provenance: merged
@@ -103,8 +103,8 @@ skills:
     trust: trusted
     requested_by: manifest
   delivery:
-    version: 1.4.0
-    content_hash: sha256:4c093c607fec0bf678f66fa43d3b65ba1a7fec6f692d2c809fcd56728e64a3fa
+    version: 1.5.0
+    content_hash: sha256:c3ce4213a96bc6681d671ac85fadf72e5b542abfcd68c069e907ef7ef8a8f020
     source:
       type: builtin
     provenance: inspired
@@ -201,11 +201,11 @@ skills:
     trust: trusted
     requested_by: manifest
   next-step:
-    version: 1.4.0
-    content_hash: sha256:ad23f92cd7ee27f95931b71bc4da9a40348d77eb318f69fac589e6fad4be55ae
+    version: 1.5.0
+    content_hash: sha256:4680031b1b767d13cae9c1142a009b3233bac57d2bdbf6ed3d8de3b77159b207
     source:
       type: builtin
-    provenance: original
+    provenance: inspired
     license: MIT
     trust: trusted
     requested_by: manifest
@@ -223,11 +223,11 @@ skills:
     trust: trusted
     requested_by: manifest
   performance:
-    version: 1.0.0
-    content_hash: sha256:9bd8eeaa92c438ccdfd04e0acc1b27d49356d9979f97749462301e784ce0b409
+    version: 1.1.0
+    content_hash: sha256:cf4d11b29b492b187e241c18b26d7373e37ef666b3768c247aac96c14cf85f8c
     source:
       type: builtin
-    provenance: original
+    provenance: inspired
     license: MIT
     trust: trusted
     requested_by: manifest
@@ -241,8 +241,8 @@ skills:
     trust: trusted
     requested_by: manifest
   planning:
-    version: 1.3.0
-    content_hash: sha256:b665ce94f96c2ccb957f17061dd6412fff7720a0455d37f3ff45e7f4e4c5c76f
+    version: 1.4.0
+    content_hash: sha256:015ea5f6f08574f41c01f7c4094b85036fd35dc18634cd2d80fd129bfb481da0
     source:
       type: builtin
     provenance: merged
@@ -272,11 +272,11 @@ skills:
     trust: trusted
     requested_by: manifest
   retrospective:
-    version: 1.0.2
-    content_hash: sha256:2e1f094fee0a361a40997f80bdbb73d4d938b56f8257d1a901f7ffc9f3c27bf8
+    version: 1.1.0
+    content_hash: sha256:7a17212b4fdc4f6d2d2c14890ddf31f8060bcd66bed8da487c3605f17eb662ca
     source:
       type: builtin
-    provenance: original
+    provenance: inspired
     license: MIT
     trust: trusted
     requested_by: manifest
@@ -290,8 +290,8 @@ skills:
     trust: trusted
     requested_by: manifest
   simplicity-guard:
-    version: 1.1.1
-    content_hash: sha256:b8c5e41de70516fe6b9cfad18264d76427c59fa2efb485f42ca37c3593bba249
+    version: 1.2.0
+    content_hash: sha256:a4187b9c3d8d59bcf67e47a13f0e56d4b945e890fc8f30b20f774d08f99ce20c
     source:
       type: builtin
     provenance: merged
@@ -308,8 +308,8 @@ skills:
     trust: trusted
     requested_by: manifest
   subagent-development:
-    version: 1.2.0
-    content_hash: sha256:3d930721968c23037094f4a807fcc37ebe55738c1570ab12d22bfda82c0a2ca0
+    version: 1.3.0
+    content_hash: sha256:9c6d8f98fd6ed42a1ffd5538aead4f7f74926141722844e25da50e5cc1c26258
     source:
       type: builtin
     provenance: merged
@@ -317,8 +317,8 @@ skills:
     trust: trusted
     requested_by: manifest
   tdd:
-    version: 1.3.0
-    content_hash: sha256:b555e62faa9adb1bd59bb25c69cca2fc56f79fde35887a47844413334fb270c9
+    version: 1.3.1
+    content_hash: sha256:99772164036524e7ffe23dfb4ad1a91a3e60236643d7c441e74572175ea9c2db
     source:
       type: builtin
     provenance: merged
@@ -347,78 +347,10 @@ skills:
     license: Apache-2.0
     trust: trusted
     requested_by: manifest
-agents:
-  explorer:
-    version: 1.1.0
-    content_hash: sha256:b9e475c83591ac0e8ff6d55658c369d81a4ecb2438b42a69d1ae65b6e4d2b35e
-  knowledge-curator:
-    version: 1.1.0
-    content_hash: sha256:4a0435047c28a823c8b05002a3fc639f61d5521a7d22849130cc3ccd9ac0ff2d
-  reviewer:
-    version: 1.2.0
-    content_hash: sha256:b0408c5c47f81fd042c7438cba5c9c0e13a302c9eb30199b5cbe147c1c5ac41b
-materialized:
-  mode: portable
-  dirs:
-  - .agents/skills
-  managed:
-  - acceptance-criteria
-  - accessibility
-  - architecture
-  - architecture-diff
-  - brainstorm
-  - ci-cd
-  - code-review
-  - debugging
-  - delivery
-  - documentation
-  - docx
-  - domain-modeling
-  - floorplan
-  - frontend-design
-  - frontend-testing
-  - implementation
-  - knowledge-first
-  - knowledge-update
-  - next-step
-  - pdf
-  - performance
-  - planning
-  - pptx
-  - react
-  - requirements
-  - retrospective
-  - search-first
-  - security
-  - simplicity-guard
-  - skill-creator
-  - subagent-development
-  - tdd
-  - testing
-  - verification
-  - web-design-guidelines
-  - xlsx
-hooks:
-  runner: sha256:ddb349ad3e8e3e0eae0967f309beaa7b8b22c4079782d7ba0c329111124cc471
-  hooks:
-    config-protection:
-      version: 1.0.0
-      content_hash: sha256:3a87a91d89927edba87f2e79a860f317db9dcfcce69320aab1fc9134475c7ce9
-    dangerous-commands:
-      version: 1.1.0
-      content_hash: sha256:079edef3f3e1a5b8a80c8ddf51846f1ee6653740ac46b16a7fe1e66f5a426103
-    dependency-lock:
-      version: 1.0.1
-      content_hash: sha256:aad4cb3671ee418867f13a85ac8081ae8d3b7c37603323570131cdf324b3ef34
-    project-checks:
-      version: 1.1.0
-      content_hash: sha256:94356340114205a62514c8cccd8d29b95e57fc91d7af02fbf09d0b11a1973744
-    secret-scan:
-      version: 1.0.0
-      content_hash: sha256:be6414147d6c30649985766d217541f486c4a9904f304f3826404aa1284e8c62
-    sensitive-files:
-      version: 1.0.0
-      content_hash: sha256:b3bcaf60b04b7161af9b3760375351eb6e2616242e55a455fc4876c63e4d8e55
+edition:
+  name: current
+  ref: null
+  commit: e86bbfe265fe79824def9d526afbaa9fe8a13935
 policies:
   knowledge:
     order: 10
@@ -481,3 +413,75 @@ policies:
     - Skill versions are pinned in `.ai/lock.yaml`. Do not edit installed skills in place.
 worker:
   content_hash: sha256:018dd385fc087cd793b890782f1a97bfa690cc083622a693c6abbb380bc5d248
+agents:
+  explorer:
+    version: 1.1.0
+    content_hash: sha256:b9e475c83591ac0e8ff6d55658c369d81a4ecb2438b42a69d1ae65b6e4d2b35e
+  knowledge-curator:
+    version: 1.1.0
+    content_hash: sha256:4a0435047c28a823c8b05002a3fc639f61d5521a7d22849130cc3ccd9ac0ff2d
+  reviewer:
+    version: 1.4.0
+    content_hash: sha256:a0767017eb8371a40372d4f70be6f51da2c9aeade394d308545d75bb3bf5704a
+materialized:
+  mode: portable
+  dirs:
+  - .agents/skills
+  managed:
+  - acceptance-criteria
+  - accessibility
+  - architecture
+  - architecture-diff
+  - brainstorm
+  - ci-cd
+  - code-review
+  - debugging
+  - delivery
+  - documentation
+  - docx
+  - domain-modeling
+  - floorplan
+  - frontend-design
+  - frontend-testing
+  - implementation
+  - knowledge-first
+  - knowledge-update
+  - next-step
+  - pdf
+  - performance
+  - planning
+  - pptx
+  - react
+  - requirements
+  - retrospective
+  - search-first
+  - security
+  - simplicity-guard
+  - skill-creator
+  - subagent-development
+  - tdd
+  - testing
+  - verification
+  - web-design-guidelines
+  - xlsx
+hooks:
+  runner: sha256:ddb349ad3e8e3e0eae0967f309beaa7b8b22c4079782d7ba0c329111124cc471
+  hooks:
+    config-protection:
+      version: 1.1.0
+      content_hash: sha256:88176062e26b50d5b8b548aa8ee13116315d3b6c2703aba36f893717521a9ffb
+    dangerous-commands:
+      version: 1.1.0
+      content_hash: sha256:079edef3f3e1a5b8a80c8ddf51846f1ee6653740ac46b16a7fe1e66f5a426103
+    dependency-lock:
+      version: 1.0.1
+      content_hash: sha256:aad4cb3671ee418867f13a85ac8081ae8d3b7c37603323570131cdf324b3ef34
+    project-checks:
+      version: 1.1.0
+      content_hash: sha256:94356340114205a62514c8cccd8d29b95e57fc91d7af02fbf09d0b11a1973744
+    secret-scan:
+      version: 1.0.0
+      content_hash: sha256:be6414147d6c30649985766d217541f486c4a9904f304f3826404aa1284e8c62
+    sensitive-files:
+      version: 1.0.0
+      content_hash: sha256:b3bcaf60b04b7161af9b3760375351eb6e2616242e55a455fc4876c63e4d8e55
